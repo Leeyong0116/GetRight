@@ -1,0 +1,200 @@
+{
+ "items": 9,
+ "items_with_errors": {},
+ "usd": 0.4985,
+ "calls": 99,
+ "rejected_calls": 0,
+ "metrics": {
+  "faithfulness": {
+   "n": 9,
+   "mean": 0.819,
+   "median": 0.857,
+   "min": 0.556
+  },
+  "answer_relevancy": {
+   "n": 9,
+   "mean": 0.689,
+   "median": 0.686,
+   "min": 0.583
+  },
+  "context_precision_with_reference": {
+   "n": 9,
+   "mean": 0.71,
+   "median": 1.0,
+   "min": 0.2
+  },
+  "context_recall": {
+   "n": 9,
+   "mean": 0.657,
+   "median": 0.5,
+   "min": 0.25
+  }
+ },
+ "faithfulness_statements": {
+  "total": 141,
+  "verdict_0": 26,
+  "verdict_0_absence_statements": 14,
+  "items_with_absence_zero": [
+   "UN-04",
+   "UN-07",
+   "UN-11",
+   "UN-12",
+   "UN-14",
+   "UN-15",
+   "UN-16",
+   "UN-26"
+  ]
+ },
+ "lowest": {
+  "faithfulness": [
+   [
+    0.5555555555555556,
+    "UN-15"
+   ],
+   [
+    0.7272727272727273,
+    "UN-07"
+   ],
+   [
+    0.75,
+    "UN-14"
+   ],
+   [
+    0.8125,
+    "UN-11"
+   ],
+   [
+    0.8571428571428571,
+    "UN-12"
+   ]
+  ],
+  "answer_relevancy": [
+   [
+    0.5834216915700156,
+    "UN-04"
+   ],
+   [
+    0.5990020842483932,
+    "UN-12"
+   ],
+   [
+    0.6272425357820515,
+    "UN-09"
+   ],
+   [
+    0.6491568433480298,
+    "UN-15"
+   ],
+   [
+    0.6858113272774241,
+    "UN-11"
+   ]
+  ],
+  "context_precision_with_reference": [
+   [
+    0.19999999998,
+    "UN-14"
+   ],
+   [
+    0.32499999998375,
+    "UN-04"
+   ],
+   [
+    0.36666666664833336,
+    "UN-16"
+   ],
+   [
+    0.49999999995,
+    "UN-07"
+   ],
+   [
+    0.9999999999,
+    "UN-09"
+   ]
+  ],
+  "context_recall": [
+   [
+    0.25,
+    "UN-15"
+   ],
+   [
+    0.3333333333333333,
+    "UN-04"
+   ],
+   [
+    0.3333333333333333,
+    "UN-14"
+   ],
+   [
+    0.5,
+    "UN-11"
+   ],
+   [
+    0.5,
+    "UN-16"
+   ]
+  ]
+ },
+ "faithfulness_zero_statements_not_absence": [
+  {
+   "item": "UN-09",
+   "statement": "Sick leave must follow a medical examination at the expense of the employer.",
+   "reason": "Section 60F(1) requires an employer-funded examination, but section 60F(1A) separately permits sick leave after a dental examination without expressly requiring the employer to pay for it."
+  },
+  {
+   "item": "UN-07",
+   "statement": "An employer cannot require more than 45 hours of work in one week.",
+   "reason": "Section 60A(1)(d) sets a general weekly limit of 45 hours, but the subsection expressly qualifies its limits with exceptions. The statement presents the limit as unconditional."
+  },
+  {
+   "item": "UN-07",
+   "statement": "An employee must receive at least 30 minutes of leisure after 5 consecutive hours of work.",
+   "reason": "This is the general break rule, but section 60A(1)(ii) permits a different arrangement for qualifying continuous work."
+  },
+  {
+   "item": "UN-07",
+   "statement": "An employer cannot compel rest-day work unless the nature of the work requires continuous or continual operation by two or more shifts.",
+   "reason": "Section 60(1) includes this condition but also expressly allows exceptions under section 60A(2), which the statement omits."
+  },
+  {
+   "item": "UN-14",
+   "statement": "An employee may qualify for termination or lay-off benefits in addition to one month of pay in lieu of notice.",
+   "reason": "The context describes termination benefits and pay in lieu of notice separately, but does not establish a one-month notice period."
+  },
+  {
+   "item": "UN-11",
+   "statement": "Federal Territory Day applies in place of the state birthday for employees working in a Federal Territory.",
+   "reason": "The provision requires employees to work wholly or mainly in the Federal Territory; merely working there does not establish eligibility."
+  },
+  {
+   "item": "UN-11",
+   "statement": "For piece-rated employees, overtime beyond normal working hours on a paid public holiday is paid at three times the ordinary rate per piece.",
+   "reason": "Section 60D(3)(aaa) sets a minimum of three times the ordinary rate per piece, not a fixed rate of exactly three times."
+  },
+  {
+   "item": "UN-12",
+   "statement": "The sources require a registered medical practitioner to examine the employee and certify the illness.",
+   "reason": "A registered medical practitioner is not always required: a medical officer may examine and certify the employee in specified circumstances, and section 60F(2) also recognizes certification by a dental surgeon under subsection (1A)."
+  },
+  {
+   "item": "UN-15",
+   "statement": "The offer letter requires the employee to give two months of notice before resigning.",
+   "reason": "The context does not include an offer letter or specify a two-month contractual notice period."
+  },
+  {
+   "item": "UN-15",
+   "statement": "The same two-month notice period applies to the employer and the employee.",
+   "reason": "Section 12(2) requires the same notice period for both parties but does not establish that it is two months."
+  },
+  {
+   "item": "UN-15",
+   "statement": "The statutory minimum notice periods apply only when the employment contract has no written notice provision.",
+   "reason": "Section 12(3) applies the statutory minimums to specified terminations even if the contract contains a contrary written provision."
+  },
+  {
+   "item": "UN-15",
+   "statement": "The written two-month notice period in the offer letter governs the resignation instead of the statutory minimum notice periods.",
+   "reason": "The context gives the general rule for written notice terms but does not establish that an offer letter contains a two-month term."
+  }
+ ]
+}

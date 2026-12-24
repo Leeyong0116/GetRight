@@ -1,0 +1,277 @@
+{
+ "items": 55,
+ "items_with_errors": {},
+ "usd_j1": 2.5648,
+ "calls": 605,
+ "rejected_calls": 0,
+ "metrics": {
+  "faithfulness": {
+   "n": 55,
+   "mean": 0.895,
+   "median": 1.0,
+   "min": 0.4
+  },
+  "answer_relevancy": {
+   "n": 55,
+   "mean": 0.73,
+   "median": 0.712,
+   "min": 0.566
+  },
+  "context_precision_with_reference": {
+   "n": 55,
+   "mean": 0.836,
+   "median": 1.0,
+   "min": 0.0
+  },
+  "context_recall": {
+   "n": 55,
+   "mean": 0.692,
+   "median": 1.0,
+   "min": 0.0
+  }
+ },
+ "faithfulness_statements": {
+  "total": 534,
+  "verdict_0": 61,
+  "verdict_0_absence_statements": 36,
+  "items_with_absence_zero": [
+   "JPPM-003",
+   "JTKSM-05",
+   "JTKSM-11",
+   "JTKSM-26",
+   "JTKSM-35",
+   "JTKSM-37",
+   "JTKSM-40",
+   "JTKSM-68",
+   "RDT-005",
+   "RDT-006",
+   "RDT-007",
+   "RDT-008",
+   "RDT-010",
+   "SBH-027",
+   "SBH-040",
+   "SWK-008",
+   "SWK-091",
+   "SWK-145",
+   "SWK-152",
+   "SWK-184"
+  ]
+ },
+ "lowest": {
+  "faithfulness": [
+   [
+    0.4,
+    "JTKSM-40"
+   ],
+   [
+    0.5,
+    "JTKSM-44"
+   ],
+   [
+    0.5555555555555556,
+    "SBH-027"
+   ],
+   [
+    0.6,
+    "JTKSM-05"
+   ],
+   [
+    0.6153846153846154,
+    "RDT-007"
+   ]
+  ],
+  "answer_relevancy": [
+   [
+    0.5660101717087331,
+    "SWK-088"
+   ],
+   [
+    0.5870665786811023,
+    "JPPM-003"
+   ],
+   [
+    0.6002291317883154,
+    "JPPM-005"
+   ],
+   [
+    0.6344721815174822,
+    "RDT-005"
+   ],
+   [
+    0.6475182316923102,
+    "SBH-051"
+   ]
+  ],
+  "context_precision_with_reference": [
+   [
+    0.0,
+    "SWK-089"
+   ],
+   [
+    0.19999999998,
+    "JTKSM-35"
+   ],
+   [
+    0.3333333333,
+    "JPPM-003"
+   ],
+   [
+    0.3333333333,
+    "SWK-091"
+   ],
+   [
+    0.4499999999775,
+    "SBH-041"
+   ]
+  ],
+  "context_recall": [
+   [
+    0.0,
+    "JPPM-003"
+   ],
+   [
+    0.0,
+    "RDT-005"
+   ],
+   [
+    0.0,
+    "RDT-006"
+   ],
+   [
+    0.0,
+    "RDT-008"
+   ],
+   [
+    0.0,
+    "SBH-038"
+   ]
+  ]
+ },
+ "faithfulness_zero_statements_not_absence": [
+  {
+   "item": "JTKSM-05",
+   "statement": "The amendment does not apply throughout Malaysia.",
+   "reason": "The context establishes the territorial scope of the Act but does not identify a specific amendment or establish its scope."
+  },
+  {
+   "item": "JTKSM-11",
+   "statement": "Upon conviction for failing to grant maternity leave, the court must order payment of maternity allowance for every day the employee worked during the eligible maternity leave period.",
+   "reason": "Section 94(aa) requires the court to order payment for each day worked during the eligible period, but only to the extent the employee is entitled to maternity allowance under Part IX. The statement omits that condition."
+  },
+  {
+   "item": "JTKSM-10",
+   "statement": "To qualify for maternity allowance, a female employee must have worked for the employer for at least 90 days in total during the nine months immediately before confinement.",
+   "reason": "Section 37(2)(a)(i) requires at least 90 days of employment in aggregate during those nine months; it does not require 90 days of actual work."
+  },
+  {
+   "item": "JTKSM-10",
+   "statement": "Upon conviction for an offence involving the relevant maternity protection provisions, the court must order the employer to pay the maternity allowance concerned to the female employee.",
+   "reason": "Section 94 requires payment orders for convictions under paragraphs (a) and (b), not for every offence involving maternity protection."
+  },
+  {
+   "item": "JTKSM-13",
+   "statement": "The eligible maternity leave period is 98 consecutive days.",
+   "reason": "Section 37(1)(d)(ii) sets a minimum of 98 consecutive days, not a fixed period of exactly 98 days."
+  },
+  {
+   "item": "JTKSM-34",
+   "statement": "Company A can schedule 9-hour workdays in a five-day workweek only if an agreed amendment to the contract of service sets fewer than 8 working hours on at least one day of the week.",
+   "reason": "Section 60A(1)(iii) requires an agreement under the contract of service for this exception, not necessarily an amendment. Section 60C(1) also provides a separate exception for shift work."
+  },
+  {
+   "item": "JTKSM-34",
+   "statement": "An employer cannot require an employee to work more than 5 consecutive hours without a leisure break of at least 30 minutes.",
+   "reason": "This is the general rule, but section 60A(1)(ii) allows qualifying continuous work for eight consecutive hours with meal opportunities totaling at least 45 minutes."
+  },
+  {
+   "item": "JTKSM-34",
+   "statement": "The span of work in a single day, including breaks, must not exceed 10 hours.",
+   "reason": "Section 60A(1)(c) sets a general ten-hour spread-over limit, but section 60C(1) expressly overrides that limit for qualifying shift work."
+  },
+  {
+   "item": "JTKSM-35",
+   "statement": "The ORP excludes incentive-scheme payments.",
+   "reason": "The exclusion is limited to payments under an approved incentive payment scheme."
+  },
+  {
+   "item": "JTKSM-40",
+   "statement": "Upon receiving an employee’s written request, the employer must obtain prior approval from the Director General of JTKSM before paying wages in legal tender or by cheque.",
+   "reason": "Sections 25A(1) and (2) require approval before payment by either method, but the context does not identify the Director General as being of JTKSM."
+  },
+  {
+   "item": "JTKSM-40",
+   "statement": "The Director General of JTKSM may attach any conditions deemed appropriate to the approval.",
+   "reason": "Section 25A(2A) gives the Director General this power, but the context does not identify the office as being of JTKSM."
+  },
+  {
+   "item": "JTKSM-44",
+   "statement": "In Peninsular Malaysia and Labuan, an employer must inform the Director General of JTKSM within 14 days after a foreign employee other than a foreign domestic employee ends the employment.",
+   "reason": "Section 60KA(2) supports the 14-day deadline and the stated jurisdiction, but the context does not identify the Director General as being of JTKSM."
+  },
+  {
+   "item": "JTKSM-44",
+   "statement": "In Peninsular Malaysia and Labuan, an employer must inform the Director General of JTKSM within 14 days after a foreign employee other than a foreign domestic employee absconds from the place of employment.",
+   "reason": "Section 60KA(2) supports the 14-day reporting deadline after the employee absconds, but the context does not identify the Director General as being of JTKSM."
+  },
+  {
+   "item": "JTKSM-44",
+   "statement": "An employer must inform the Director General of JTKSM within 30 days after a foreign domestic employee ends the employment.",
+   "reason": "Section 57B(1)(b) requires the employer to notify the Director General within 30 days, but the context does not identify the Director General as being of JTKSM."
+  },
+  {
+   "item": "RDT-010",
+   "statement": "The reported daily schedule exceeds 8 hours of work even after deducting the half-hour meal breaks.",
+   "reason": "The context does not report the schedule or establish the number or total duration of meal breaks to deduct."
+  },
+  {
+   "item": "SBH-027",
+   "statement": "A deduction for a uniform payment must fall within a listed deduction category.",
+   "reason": "The excerpts impose conditions on certain listed deductions but do not establish an exhaustive list of lawful deductions or a specific rule for uniform payments."
+  },
+  {
+   "item": "SBH-027",
+   "statement": "A deduction for a uniform payment requires a written request from the employee.",
+   "reason": "A written request is required for the categories shown in sections 113(3) and 113(4), but the context does not establish that every uniform payment falls within those categories."
+  },
+  {
+   "item": "SBH-027",
+   "statement": "A deduction for a uniform payment requires prior written permission from the Director.",
+   "reason": "Prior written permission is required for deductions under section 113(4), but the context does not establish that every uniform payment falls under that subsection."
+  },
+  {
+   "item": "SBH-038",
+   "statement": "A collective agreement term more favourable to employees than the Labour Ordinance requires is valid unless the Ordinance expressly prohibits the term.",
+   "reason": "Section 9A only protects the term from invalidation under section 9 and also recognizes express prohibitions in rules, orders, and other subsidiary legislation made under the Ordinance."
+  },
+  {
+   "item": "SBH-038",
+   "statement": "An Industrial Court award term more favourable to employees than the Labour Ordinance requires is valid unless the Ordinance expressly prohibits the term.",
+   "reason": "Section 9A only protects the award term from invalidation under section 9 and also recognizes express prohibitions in rules, orders, and other subsidiary legislation made under the Ordinance."
+  },
+  {
+   "item": "SWK-008",
+   "statement": "In Sarawak, pay for work on a rest day, work on a public holiday, or overtime work must be paid by the last day of the next wage period.",
+   "reason": "Section 109(2) sets that deadline for rest-day work, overtime, and work on the specified gazetted public holidays, not for public holidays generally."
+  },
+  {
+   "item": "SWK-124",
+   "statement": "Young persons in Sarawak are no longer permitted to work as domestic workers or in bars or clubs.",
+   "reason": "The amendment removes the express permissions for those categories, but the excerpt does not establish that no such job could qualify under another permitted category in section 73."
+  },
+  {
+   "item": "SWK-152",
+   "statement": "Effective 1 May 2025, the overall 60-day cap on combined paid sick leave and hospitalisation leave in a calendar year is removed.",
+   "reason": "The amendment removes the proviso imposing the overall 60-day cap, but the context does not specify an effective date of 1 May 2025."
+  },
+  {
+   "item": "SWK-152",
+   "statement": "Employees are not entitled to paid sick leave while receiving periodical payments under the relevant compensation or social security schemes.",
+   "reason": "The exclusion for periodical payments is limited to payments for temporary disablement under the Employees’ Social Security Act 1969. The statement does not include that limitation."
+  },
+  {
+   "item": "SWK-088",
+   "statement": "The minimum wage rates under the Minimum Wage Order 2024 apply throughout Malaysia, including Sarawak.",
+   "reason": "The context identifies Malaysia as the jurisdiction but does not specify the territorial scope of the Order or confirm that it applies in Sarawak."
+  }
+ ]
+}

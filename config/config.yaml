@@ -1,0 +1,563 @@
+# Malaysian Labour Law RAG — configuration
+# Secrets (API keys) live in .env, never here. See .env.example.
+
+corpus:
+  raw_dir: data/raw
+  processed_dir: data/processed
+
+  # Explicit registry: the source filenames are inconsistent, and every
+  # citation the system emits is built from this metadata, so the mapping is
+  # declared rather than inferred from filenames.
+  documents:
+    - id: employment_act_1955
+      chunk_prefix: EA1955          # chunk_id prefix, e.g. EA1955_s10_1
+      jurisdiction_label: Peninsular Malaysia and Labuan
+      source_version: as at 1 January 2023
+      source_url: https://lom.agc.gov.my/
+      short_name: Employment Act 1955
+      act_number: Act 265
+      file: Akta Kerja 1955 (Akta 265).pdf
+      jurisdiction: peninsular_malaysia_and_labuan
+      doc_type: principal
+      status: in_force
+      as_at: 2023-01-01           # AGC updated text, incorporates Act A1651
+      pages: 127
+      # ARRANGEMENT OF SECTIONS, 0-based PDF page index, inclusive. Declared
+      # rather than detected: a wrong guess would silently drop sections.
+      toc_pages: [2, 10]
+      consolidated: true
+      # 14 inline "NOTE--" blocks are AGC editorial annotation, not statutory
+      # text. They must be lifted into metadata during parsing, never left in a
+      # chunk's content, or retrieval serves commentary as law.
+      has_inline_editorial_notes: true
+
+    - id: industrial_relations_act_1967
+      chunk_prefix: IRA1967          # chunk_id prefix, e.g. IRA1967_s10_1
+      jurisdiction_label: Malaysia
+      source_version: as at 1 November 2021
+      source_url: https://lom.agc.gov.my/
+      short_name: Industrial Relations Act 1967
+      act_number: Act 177
+      file: INDUSTRIAL RELATION.pdf
+      jurisdiction: malaysia
+      doc_type: principal
+      status: in_force
+      as_at: 2021-11-01           # AGC updated text, incorporates Act A1615
+      pages: 81
+      # ARRANGEMENT OF SECTIONS, 0-based PDF page index, inclusive. Declared
+      # rather than detected: a wrong guess would silently drop sections.
+      toc_pages: [2, 6]
+      consolidated: true
+      has_inline_editorial_notes: true
+      # Act A1615 commenced only in part. 17 inline notes mark provisions that
+      # are still not in force, at finer granularity than a subsection: whole
+      # sections (12A, 12B), a subparagraph (62(fb)), inserted provisos, and
+      # individual words ("three years" substituted for "one year"). A binary
+      # chunk-level status cannot express these, so affected chunks carry an
+      # in_force_notes[] list instead.
+      partial_commencement: true
+
+    - id: labour_ordinance_sabah
+      chunk_prefix: SBH67          # chunk_id prefix, e.g. SBH67_s10_1
+      jurisdiction_label: Sabah
+      source_version: for reference only, June 2026
+      source_url: null      # TODO: record the exact source URL
+      short_name: Labour Ordinance (Sabah)
+      act_number: Sabah Cap. 67
+      file: Labour Ordinance (Sabah Cap. 67).pdf
+      jurisdiction: sabah
+      doc_type: principal
+      status: in_force
+      as_at: 2026-06-01           # "FOR REFERENCE ONLY (JUNE 2026)"
+      pages: 155
+      # ARRANGEMENT OF SECTIONS, 0-based PDF page index, inclusive. Declared
+      # rather than detected: a wrong guess would silently drop sections.
+      toc_pages: [0, 12]
+      # Verified consolidated: AA1753 (in force 2025-05-01) is folded in --
+      # it is cited 21x as the authority for deletions, maternity already reads
+      # "ninety-eight consecutive days", and worker->employee is applied
+      # (employee 469x vs worker 3x). Sabah therefore needs no amends/
+      # amended_by linking; that stays confined to Sarawak.
+      # Re-checked 2026-10-08 against the Act A1753 PDF itself: all 21 sections
+      # it inserts or deletes are already in this text, and s.83 carries the
+      # substituted wording. A1753 is deliberately NOT indexed: linking it
+      # would mark current text as superseded and duplicate Part IVA. Only its
+      # s.70 (saving and transitional) is absent from this text; accepted.
+      consolidated: true
+      # Same substantive provision as Sarawak's uncommenced Part IVa, but this
+      # text annotates it inline: the TOC reads "(NOT YET IN FORCE) (Section
+      # 121A - 121AU)" and the body heading "PART IVA (Not yet in force)".
+      commencement_exceptions:
+        - source_section: 121A-121AU
+          inserts_part: IVA
+          subject: >
+            Special provisions relating to employees' minimum standards of
+            housing, accommodations and amenities.
+          status: not_yet_in_force
+          commencement: null
+
+    - id: labour_ordinance_sarawak
+      chunk_prefix: SWK76          # chunk_id prefix, e.g. SWK76_s10_1
+      jurisdiction_label: Sarawak
+      source_version: incorporating amendments up to 31 July 2006
+      source_url: null      # TODO: record the exact source URL
+      short_name: Labour Ordinance (Sarawak)
+      act_number: Sarawak Cap. 76
+      file: sarawak ordinance.pdf
+      jurisdiction: sarawak
+      doc_type: principal
+      status: in_force
+      as_at: 2006-07-31           # incorporates amendments only to this date
+      pages: 113
+      # ARRANGEMENT OF SECTIONS, 0-based PDF page index, inclusive. Declared
+      # rather than detected: a wrong guess would silently drop sections.
+      toc_pages: [2, 11]
+      currency_caveat: >
+        The text held here incorporates amendments only up to 31 July 2006.
+        Act A1754 has been in force since 1 May 2025, so every provision it
+        amends still carries pre-amendment wording in this document. Those
+        sections are marked status: superseded at chunk level and carry an
+        amended_by link to the operative A1754 provision.
+
+    # Indexed as a separate document, NOT merged into Cap. 76. Merging would
+    # produce a consolidated text that no authority has published, which the
+    # user could not verify against a source. Linked by metadata instead.
+    - id: sarawak_amendment_act_2025
+      chunk_prefix: A1754          # chunk_id prefix, e.g. A1754_s10_1
+      jurisdiction_label: Sarawak
+      source_version: as passed, Act A1754 of 2025
+      source_url: https://www.jtkswk.gov.my/v2/wp-content/uploads/2025/04/Act-A1754-LABOUR-ORDINANCE-OF-SARAWAK-AMENDMENT-ACT-2025-1.pdf
+      short_name: Labour Ordinance of Sarawak (Amendment) Act 2025
+      act_number: Act A1754
+      file: Sarawak amendment.pdf
+      jurisdiction: sarawak
+      doc_type: amending
+      amends: labour_ordinance_sarawak
+      status: in_force
+      royal_assent: 2025-03-20
+      commencement: 2025-05-01     # gazetted 2025-04-28
+      pages: 88
+      # s.1(2) lets the Minister appoint different dates for different
+      # provisions, and he did: everything commenced on 1 May 2025 except the
+      # new Part IVa. The PDF is the as-passed text and predates the
+      # notification, so its own s.1(2) still reads "a date to be appointed".
+      commencement_exceptions:
+        - source_section: "52"
+          inserts_part: IVa
+          subject: >
+            Special provisions relating to employees' minimum standards of
+            housing, accommodation and amenities (Cap. 76 ss. 122a onward).
+          status: not_yet_in_force
+          commencement: null
+
+    # Subsidiary legislation made under the EA (added 2026-10-16, plan
+    # docs/plans/2026-10-16-ea-regulations.md). They hold the numbers the EA
+    # leaves to regulations: the monthly overtime limit and the termination
+    # benefit rates. Made under the EA, so they apply only where the EA
+    # applies; a Sabah or Sarawak user must never be cited them.
+    # Source: JTKSM copies. They are retyped, not AGC reprints, and their
+    # typos ("may be death with", "within ant period") are kept verbatim.
+    - id: ea_overtime_regulations_1980
+      chunk_prefix: OT1980          # chunk_id prefix, e.g. OT1980_r2
+      jurisdiction_label: Peninsular Malaysia and Labuan
+      source_version: revised edition P.U. (A) 339/1983, as amended by P.U. (A) 433/1991 (JTKSM copy)
+      source_url: https://jtksm.mohr.gov.my/sites/default/files/2023-03/7.%20EMPLOYMENT%20%28LIMITATION%20OF%20OVERTIME%20WORK%29%20REGULATIONS%201980.pdf
+      short_name: Employment (Limitation of Overtime Work) Regulations 1980
+      act_number: P.U. (A) 339/1983
+      file: Employment (Limitation of Overtime Work) Regulations 1980.pdf
+      jurisdiction: peninsular_malaysia_and_labuan
+      doc_type: subsidiary
+      parent: employment_act_1955   # made for EA s.60A(4)(a)
+      status: in_force
+      as_at: 1991-10-17           # P.U. (A) 433/1991, the last amendment the footnote names
+      pages: 2
+      provision_label: reg.
+      # "1. Citation." -- the title is on the number's line, not above it.
+      inline_titles: true
+      # No page numbers are printed; source_page is the 1-based PDF page.
+      page_numbers: pdf_index
+      # No contents page. The two regulations, as read from the PDF.
+      body_start_page: 0
+      declared_sections:
+        - {section: "1", title: Citation.}
+        - {section: "2", title: Limit of overtime work.}
+
+    - id: ea_termination_benefits_regulations_1980
+      chunk_prefix: TLB1980         # chunk_id prefix, e.g. TLB1980_r6_1
+      jurisdiction_label: Peninsular Malaysia and Labuan
+      source_version: revised edition P.U. (A) 338/1983, amendments to 31 December 1999 (JTKSM copy)
+      source_url: https://jtksm.mohr.gov.my/sites/default/files/2023-03/8.%20EMPLOYMENT%20%28TERMINATION%20%26%20LAY%20OFF%20BENEFITS%29%20REGULATIONS%201980.pdf
+      short_name: Employment (Termination and Lay-Off Benefits) Regulations 1980
+      act_number: P.U. (A) 338/1983
+      file: Employment (Termination and Lay-Off Benefits) Regulations 1980.pdf
+      jurisdiction: peninsular_malaysia_and_labuan
+      doc_type: subsidiary
+      parent: employment_act_1955   # "Made under section 60J of The Employment Act 1955"
+      status: in_force
+      as_at: 1999-12-31           # P.U. (A) 520/99, the last amendment the footnote names
+      pages: 8
+      provision_label: reg.
+      inline_titles: true
+      page_numbers: pdf_index
+      # ARRANGEMENT OF REGULATIONS, 0-based PDF page index, inclusive.
+      toc_pages: [0, 0]
+      currency_caveat: >
+        The footnote lists amendments to P.U. (A) 520/99 (31 December 1999).
+        The LIST OF AMENDMENTS also names P.U. (A) 92/11, in force 1 April
+        2011, and the text does not say whether it is incorporated. Not yet
+        checked against the 2011 instrument.
+
+    # Minimum wages corpus expansion (author's decision 2026-11-28, built 2026-11-30;
+    # plan docs/plans/2026-11-28-act-732-and-a1748.md). Nationwide, like the IRA.
+    - id: national_wages_consultative_council_act_2011
+      chunk_prefix: NWCC2011        # e.g. NWCC2011_s24_2
+      jurisdiction_label: Malaysia
+      # Reprint text is word for word the 2011 Act; its LIST OF AMENDMENTS is "NIL"
+      # (compared 2026-11-30). Act A1748 (2025) is indexed separately below.
+      source_version: as at 1 August 2015 (reprint; no amendments listed)
+      source_url: https://jtksm.mohr.gov.my/sites/default/files/2023-03/3.%20National%20Wages%20Consultative%20Council%20Act%202011.pdf
+      short_name: National Wages Consultative Council Act 2011
+      act_number: Act 732
+      file: Act 732 National Wages Consultative Council Act 2011 (reprint 2015).pdf
+      jurisdiction: malaysia
+      doc_type: principal
+      status: in_force
+      as_at: 2015-08-01
+      pages: 41
+      toc_pages: [2, 5]           # 0-based PDF page index, inclusive
+
+    - id: minimum_wages_order_2024
+      chunk_prefix: MWO2024         # e.g. MWO2024_p3 (one chunk per paragraph)
+      jurisdiction_label: Malaysia
+      # Made under s.23 of Act 732 (the Order's preamble).
+      source_version: as gazetted 4 December 2024 (P.U. (A) 376), made under section 23 of the National Wages Consultative Council Act 2011
+      source_url: https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/2541500/PUA%20376.pdf
+      short_name: Minimum Wages Order 2024
+      act_number: P.U. (A) 376/2024
+      file: PUA 376 Minimum Wages Order 2024.pdf   # AGC copy: cover, Malay text (PDF 2-5), English (PDF 6-9)
+      jurisdiction: malaysia
+      doc_type: subsidiary
+      parent: national_wages_consultative_council_act_2011
+      status: in_force
+      as_at: 2024-12-04
+      pages: 9
+      provision_label: para.
+      body_start_page: 5            # 0-based: the English text, printed pages 6 to 9
+      split_subsections: false      # "(3) This paragraph shall apply to ..." governs the rates
+      wage_tables: true             # rate tables placed by position (see extract.py)
+      declared_sections:
+        - {section: "1", title: "Citation and commencement"}
+        - {section: "2", title: "Non-application"}
+        - {section: "3", title: "Minimum wages rates and rate of wages paid to employee based only on piece rate, tonnage, etc. with effect from 1 February 2025"}
+        - {section: "4", title: "Minimum wages rates and rate of wages paid to employee based only on piece rate, tonnage, etc. for the period from 1 February 2025 to 31 July 2025"}
+        - {section: "5", title: "Minimum wages rates and rate of wages paid to employee based only on piece rate, tonnage, etc. with effect from 1 August 2025"}
+        - {section: "6", title: "Revocation"}
+      # Para 4 (RM1,500) had effect only to 31 July 2025; para 5 applies to the same employers since.
+      status_overrides:
+        - section: "4"
+          status: superseded
+          amended_by: [MWO2024_p5]
+          note: Paragraph 4 has effect for the period from 1 February 2025 to 31 July 2025.
+      currency_caveat: >
+        Minimum Wages Order 2024 [P.U. (A) 376] as gazetted on 4 December 2024,
+        last verified on 30 November 2026. Minimum wage rates are changed by new
+        orders; check that no later order has been gazetted.
+
+    - id: nwcc_amendment_act_2025
+      chunk_prefix: A1748
+      jurisdiction_label: Malaysia
+      source_version: as passed, Act A1748 of 2025
+      source_url: https://lom.agc.gov.my/
+      short_name: National Wages Consultative Council (Amendment) Act 2025
+      act_number: Act A1748
+      file: A1748-BI- NATIONAL WAGES CONSULTATIVE COUNCIL (AMENDMENT) ACT 2025.pdf
+      jurisdiction: malaysia
+      doc_type: amending
+      amends: national_wages_consultative_council_act_2011
+      status: in_force
+      royal_assent: 2025-02-05
+      # Appointed by the Minister (Human Resources Ministry statement, 1 Aug 2025);
+      # the P.U. (B) notification itself was not located (checked 2026-11-30).
+      commencement: 2025-08-01
+      pages: 3
+
+# Amendments that apply across a whole statute rather than to one section.
+# Attached to the prompt whenever a chunk from that jurisdiction is retrieved;
+# the principal text itself is never rewritten.
+jurisdiction_notes:
+  sarawak:
+    - source: sarawak_amendment_act_2025
+      source_section: "2"
+      status: in_force
+      effective: 2025-05-01
+      substitutions:
+        - {from: worker, to: employee}
+        - {from: domestic servant, to: domestic employee}
+        - {from: domestic servants, to: domestic employees}
+      note: >
+        Act A1754 section 2 substituted "worker" with "employee", "domestic
+        servant" with "domestic employee", and "domestic servants" with
+        "domestic employees" throughout Cap. 76, with effect from 1 May 2025.
+        The Cap. 76 text retrieved here predates that substitution, so where it
+        reads "worker" or "domestic servant" the operative term is now
+        "employee" or "domestic employee". The wording is not rewritten in the
+        source text, so that the user can still verify it against the
+        published Ordinance.
+
+ingestion:
+  # Expected-section list from each ARRANGEMENT OF SECTIONS (src/ingestion/toc.py).
+  # The validator diffs the parser's chunks against it.
+  toc_inventory_path: data/processed/toc_inventory.jsonl
+  # Page furniture, footnotes, watermarks and letter-spaced lines are all
+  # handled unconditionally by src/ingestion/extract.py, detected from the
+  # documents themselves rather than configured per file. The earlier
+  # watermark_patterns list was derived from pdftotext output and is gone:
+  # PyMuPDF returns "Sarawak Lawnet" as a clean line, and the generic
+  # running-furniture rule removes it without needing a pattern.
+  #
+  # Section ids are always upper-cased by the parser (no setting): A1754 writes
+  # "section 8a", Cap. 76 writes "8A".
+  schedules:
+    # The coverage schedules ("Employee" / "Provision ... not applicable")
+    # have no ruling lines, so extract_tables() cannot find them; columns are
+    # split on word x-coordinates instead. Measured: right column starts at
+    # x 316-327 in all three, left column text ends by x 305.
+    employment_act_1955:
+      two_column: [FIRST SCHEDULE]
+      column_split_x: 310
+    labour_ordinance_sabah:
+      two_column: [FIRST SCHEDULE]
+      column_split_x: 310
+    labour_ordinance_sarawak:
+      two_column: [SCHEDULE]
+      column_split_x: 310
+
+# Local PostgreSQL + pgvector (docker-compose.yml). Password from .env.
+database:
+  host: 127.0.0.1
+  port: 5433      # host port in docker-compose.yml; the ml container overrides it (DB_PORT=5432)
+  name: getright
+  user: getright
+  password_env: POSTGRES_PASSWORD
+
+indexing:
+  embedding_model: BAAI/bge-m3
+  embedding_dim: 1024
+  embed_batch_size: 16
+  # Exact cosine search, no approximate (HNSW) index. 1,897 vectors scan in
+  # milliseconds, and an approximate index can return fewer than k rows once
+  # a jurisdiction filter is applied, and is not guaranteed to be stable.
+  # Retrieval must be deterministic (CLAUDE.md), so exact search it is.
+  bm25_dir: data/processed/index/bm25
+  # Industrial Court awards (A2): same tokenizer and settings, separate index. One shared BM25
+  # changed the statute top 20 for 76 of 77 gold v1 questions (word statistics move), so the
+  # statute index above stays statutes only (plan docs/plans/2026-11-13-a2-a3-award-index-and-lane.md).
+  award_bm25_dir: data/processed/index/bm25_awards
+  manifest_path: data/processed/index/manifest.json
+
+retrieval:
+  # Which chunk jurisdictions apply to a user in each region. The IRA
+  # ("Malaysia") applies everywhere; the EA does not apply in Sabah or
+  # Sarawak (CLAUDE.md, core contribution 4).
+  regions:
+    peninsular: [Peninsular Malaysia and Labuan, Malaysia]
+    sabah: [Sabah, Malaysia]
+    sarawak: [Sarawak, Malaysia]
+  top_k_dense: 20
+  top_k_sparse: 20
+  rerank_pool: 20                 # fused candidates rescored by the reranker
+  # Reads citation + section title + content, long chunks in 512-token
+  # windows (src/retrieval/rerank.py; plan 2026-10-10, Section 3).
+  reranker_model: BAAI/bge-reranker-large
+  top_k_final: 5
+  # Expansion (src/retrieval/expand.py) always runs, with no on/off setting. When a chunk with
+  # amended_by is retrieved, its amending chunk is pulled into context too. This is
+  # load-bearing for Sarawak: A1754 has been in force since 2025-05-01, so for amended
+  # sections the A1754 wording is operative and the Cap. 76 wording is superseded. Without
+  # the link the system answers from repealed text. Prompt rule 5 then asks the model to
+  # state the amended rule, never superseded wording as current.
+  max_chunks: 12                  # top_k_final + at most 7 expansion chunks
+  reverse_amendment_cap: 3        # principal chunks added per retrieved A1754 chunk
+  # "(Omitted)." / "(Deleted by ...)" placeholders attract nonsense dense
+  # queries; BM25 still finds them by section number.
+  exclude_placeholders_from_dense: true
+  # Gate on each mode's own score (src/retrieval/pipeline.py). null = no
+  # score gate. Calibrated on gold set v1 (data/eval/gold_set.jsonl, 54 in /
+  # 20 out of scope), rule: highest threshold declining at most 10% of
+  # in-scope items (src/evaluation/retrieval_eval.py, 2026-10-10). These are
+  # in-sample values for running the system; report the 5-fold
+  # cross-validated rates from data/eval/runs/, not rates at these values.
+  # Recalibrated 2026-11-30 on gold v2 (data/eval/gold_set_v2.jsonl, same rule and budget):
+  # hybrid_rerank unchanged at 0.0325 (5-fold 71% out of scope declined / 10% in scope
+  # wrongly declined); dense and hybrid 0.5555 -> 0.5598.
+  abstention_threshold:
+    dense: 0.5598
+    hybrid: 0.5598
+    # Final FYP value, B, author 2026-12-05 (plan docs/plans/2026-12-05-rescue-gate.md). A (calibrated): 0.0325; set back to revert.
+    hybrid_rerank: 0.01
+  # Share of English words needed to pass; measured on 27 questions, see
+  # src/retrieval/language.py.
+  language_gate:
+    min_words: 3
+    min_english_share: 0.3
+  # Relevance cut-off after reranking (2026-11-12): keep chunks scoring at least this share of
+  # the top reranker score. null = off. Tested on gold set v1: every ratio from 0.1 to 0.5 drops
+  # correct chunks (hit@5 0.926 -> 0.852 at 0.1). Off by the author's decision.
+  context_min_ratio: null
+  # Industrial Court award lane (A3, plan docs/plans/2026-11-13-a2-a3-award-index-and-lane.md):
+  # after the statute gate passes, award paragraphs are ranked on their own (dense + award BM25
+  # -> RRF -> reranker) and at most max_awards at or above `threshold` are added after the
+  # statutes, outside max_chunks. Statutes are ranked and gated exactly as without it.
+  # Only in hybrid_rerank mode.
+  award_lane:
+    # ON since 2026-11-24 (author's decision). Prompt m4-v4 (A4) presents an award paragraph as
+    # a decision on one case, not as general law (rule 9).
+    enabled: true
+    top_k_dense: 20
+    top_k_sparse: 20
+    rerank_pool: 10               # award paragraphs are long (reranker windows), so a smaller pool
+    max_awards: 2
+    # PROVISIONAL, never report: chosen by reading the award paragraphs the lane would add for gold v1
+    # questions (scripts/award_lane_probe.py, 2026-11-24): at >= 0.2 they bear on the question
+    # (burden of proof, s.20 IRA remedies, EA s.41A, poor performance); between 0.1 and 0.2 they are
+    # mostly facts or evidence from one case. Calibrated on gold set v2 in A6.
+    threshold: 0.2
+
+generation:
+  # Any OpenAI-compatible server (src/generation/llm.py). DeepSeek hosted API,
+  # Bearer key, no cookie: the generator for all remaining work and the final
+  # presentation (author's decision 2026-11-26; first used 2026-11-06 for the
+  # frontend). The earlier M4 results (m4-v2) were produced on the HPC; to switch back:
+  #   base_url_env: GENERATOR_BASE_URL, cookie_env: OOD_COOKIE_SECRET,
+  #   api_key_env: null, model: Qwen/Qwen3-14B-AWQ
+  base_url_env: DEEPSEEK_BASE_URL      # the URL ending in /v1
+  cookie_env: null                     # OOD session cookie; null for a hosted API
+  api_key_env: DEEPSEEK_API_KEY        # Bearer key for a hosted API
+  model: deepseek-flash                # as reported by /v1/models (2026-11-06)
+  # Reproducible runs for the RAGAS comparisons (plan 2026-10-21, D4).
+  temperature: 0
+  seed: 0
+  max_tokens: 1024
+  # Provider-specific request body, sent as is (src/generation/llm.py). DeepSeek thinks before
+  # answering unless told not to; its switch is `thinking`. Qwen3 on vLLM uses instead:
+  #   extra_body: {chat_template_kwargs: {enable_thinking: false}}
+  # Every answer records this body (generator.extra_body). Thinking experiment 2026-12-01
+  # (docs/devlog/2026-12-01_generator-thinking.md): answers keep thinking ON (off was 6.7x faster
+  # but followed the rules less: 6 more answers instead of INSUFFICIENT_CONTEXT, section names in
+  # the prose 8 vs 0, a LIMITS question in 52/58 vs 6/58).
+  extra_body: {thinking: {type: enabled}}
+  # Settings that differ for the follow-up resolver (src/generation/condense.py): any key above.
+  # Thinking OFF: same accuracy (independence 74/77 KEEP both ways, 11/11 conversation decisions
+  # the same), median 649 to 426 ms.
+  resolver_overrides:
+    extra_body: {thinking: {type: disabled}}
+  # Prompt m4-v8.2 (false) or m4-v8.2-2shot (true: two demonstrations before the question; plan
+  # docs/plans/2026-12-02-answer-readability-two-shot.md). Every answer records the version.
+  # Was true on the readability branch (adopted on the dev set, then not recommended after gold v2:
+  # data/eval/runs/2026-12-02_prompt_gold-v2_final_report.md).
+  few_shot: false
+  # The deployed prompt (version_for; overrides few_shot). m4-v6-layout: the author's explicit decision
+  # 2026-12-02, overriding the pre-registered rule of the final prompt experiment (it failed A1 / C1 on one
+  # out-of-scope item): data/eval/runs/2026-12-02_prompt_final_decision.md. Frozen: no further prompt changes.
+  prompt_version: m4-v6-layout
+  timeout_seconds: 120
+  retries: 3                           # 5xx and connection errors only; an expired session is never retried
+  # The abstention threshold moved to retrieval.abstention_threshold: it is
+  # a reranker score, decided before generation runs.
+
+api:
+  # M5 FastAPI layer. The mode is fixed here, not chosen by the client.
+  retrieval_mode: hybrid_rerank
+  # Query understanding for every question, the first included (plan 2026-12-01): one resolver
+  # call (thinking off) normalises the wording before retrieval. ON since 2026-12-01: every adoption
+  # criterion fixed before the run was met (devlog 2026-12-01_query-understanding.md); false = the
+  # evaluated single-turn path of the rag-freeze-2026-11-30 baseline.
+  query_understanding: true
+  # Translation of questions the language gate stops (Malay, Chinese, Tamil) into English with
+  # DeepSeek before the resolver (plan docs/plans/2026-12-06-translation-layer.md; author's decision
+  # 2026-12-06, from data/eval/runs/2026-12-06_malaysian_context_translation/). English and Manglish
+  # never reach it. false = the frozen path: a stopped question gets the language decline.
+  # ON since 2026-12-08 (author's decision, merged into main); it was committed false on the
+  # branch (2026-12-07). The live checks ran with true.
+  translation: true
+  cors_origins: ["http://localhost:5173"]   # the Vite dev server
+
+evaluation:
+  gold_set_path: data/eval/gold_set.jsonl
+
+awards:
+  # Industrial Court awards (milestone A1, 2026-11-13). Design:
+  # docs/superpowers/specs/2026-11-13-industrial-court-awards-design.md; plan:
+  # docs/plans/2026-11-13-a1-award-ingestion.md. Parsed by `python -m src.ingestion.awards` into
+  # data/processed/award_chunks.jsonl (not chunks.jsonl: the statute index stays statute-only
+  # until the separate award lane exists, milestone A3).
+  #
+  # 19 of the 35 PDFs. Out: 9 in Bahasa Malaysia (1822, 1824, 1825, 1845, 1862, 1869, 1876, 1897,
+  # 1919; corpus is English only) and 7 English awards without paragraph numbers (1815, 1823,
+  # 1826, 1828, 1829, 1877, 1909; "para N" cannot be cited).
+  #
+  # Every field below was read from the award's header and signature block and checked by hand.
+  # `reasoning`: inclusive paragraph ranges of the court's own statement of the law, findings and
+  # decision (design A-D1); facts, evidence summaries and the parties' cases are left out.
+  # `skips`: paragraph numbers the published award leaves out (checked against the PDF).
+  raw_dir: "data/raw/court case"
+  min_reasoning: 5
+  documents:
+    - {file: "Award_1806-2025_Siti Azmah Binti Mat Taib.pdf", award_number: "1806 of 2025", case_number: "10/4-1123/24",
+       case_name: "Siti Azmah binti Mat Taib v Trapia Malaysia Sdn. Bhd.", award_date: "2025-11-25",
+       chairman: "Zulhelmy bin Hasan", venue: "Ipoh, Perak", numbering: bracket, reasoning: [[17, 41]]}
+    - {file: "Award_1807-2025_Samugam al Krishnan.pdf", award_number: "1807 of 2025", case_number: "7/4-554/23",
+       case_name: "Samugam a/l Krishnan v Knights Bridge Avenue Sdn. Bhd.", award_date: "2025-11-25",
+       chairman: "Vanithamany Sivalingam", venue: "Kuala Lumpur", numbering: bracket, reasoning: [[13, 35]]}
+    - {file: "Award_1809-2025_Muhammad Rifai Bin Sulaiman.pdf", award_number: "1809 of 2025", case_number: "22/4-1406/24",
+       case_name: "Muhammad Rifa'i bin Sulaiman v Pusat Perniagaan Matahari Sdn. Bhd.", award_date: "2025-11-26",
+       chairman: "Paramalingam a/l J. Doraisamy", venue: "Kuala Lumpur", numbering: bracket, reasoning: [[16, 35]]}
+    - {file: "Award_1812-2025_Sulaiman bin Ghazali.pdf", award_number: "1812 of 2025", case_number: "16/4-2227/19",
+       case_name: "Sulaiman bin Ghazali v Ranhill SAJ Sdn. Bhd.", award_date: "2025-11-26",
+       chairman: "Tengku Amir Zaki bin Tengku Abdul Rahman", venue: "Johor", numbering: dot, skips: [14], reasoning: [[30, 48]]}
+    - {file: "Award_1817-2025_Anis Nadhirah Binti Muhd Nazak  Mohd Nas.pdf", award_number: "1817 of 2025", case_number: "5/4-1045/19",
+       case_name: "Anis Nadhirah binti Muhd Nazak @ Mohd Nasir v Malaysia Airlines Berhad", award_date: "2025-11-26",
+       chairman: "Noramilia binti Mohd Saad", venue: "Kuala Lumpur", numbering: bracket, skips: [35, 43], reasoning: [[50, 86]]}
+    - {file: "Award_1821-2025_Mohamad Hizam Bin Suwardi  Surip.pdf", award_number: "1821 of 2025", case_number: "14/4-1378/22",
+       case_name: "Mohamad Hizam bin Suwardi @ Surip v Chemi-Con (Malaysia) Sdn. Bhd.", award_date: "2025-11-27",
+       chairman: "Eswary Maree", venue: "Kuala Lumpur", numbering: bracket, reasoning: [[4, 66]]}
+    - {file: "Award_1864-2025_Nor Fardzliah Binti Jaafar.pdf", award_number: "1864 of 2025", case_number: "6(20)/4-979/23",
+       case_name: "Nor Fardzliah binti Jaafar v Perbadanan Nasional Berhad", award_date: "2025-12-08",
+       chairman: "Amrik Singh", venue: "Kuala Lumpur", numbering: bracket, reasoning: [[22, 27], [36, 56]]}
+    - {file: "Award_1874-2025_Rizal Bin Abdul Kadir.pdf", award_number: "1874 of 2025", case_number: "19/4-491/22",
+       case_name: "Rizal bin Abdul Kadir v Maritime Institute of Malaysia", award_date: "2025-12-08",
+       chairman: "Hajah Zalina binti Haji Awang @ Mamat", venue: "Kuala Lumpur", numbering: bracket, reasoning: [[38, 169]]}
+    - {file: "Award_1878-2025_Khoo Li Li.pdf", award_number: "1878 of 2025", case_number: "10/4-656/25",
+       case_name: "Khoo Li Li v Alpha Ascent Development Sdn. Bhd.", award_date: "2025-12-09",
+       chairman: "Zulhelmy bin Hasan", venue: "Ipoh, Perak", numbering: bracket, reasoning: [[12, 22], [34, 54]]}
+    - {file: "Award_1880-2025_Salina Binti Kamarudin.pdf", award_number: "1880 of 2025", case_number: "22/4-1193/23",
+       case_name: "Salina binti Kamarudin v UMPSA Holdings Sdn. Bhd.", award_date: "2025-12-09",
+       chairman: "Paramalingam a/l J. Doraisamy", venue: "Kuala Lumpur", numbering: bracket, reasoning: [[15, 75]]}
+    - {file: "Award_1889-2025_Mohd Fitri Bin Ibrahim.pdf", award_number: "1889 of 2025", case_number: "18/4-978/24",
+       case_name: "Mohd Fitri bin Ibrahim v Yayasan Islam Pulau Pinang", award_date: "2025-12-11",
+       chairman: "Jeyaseelen a/l T. Anthony", venue: "Penang", numbering: bracket, reasoning: [[20, 31], [38, 99]]}
+    - {file: "Award_1891-2025_Johnny Lau Kah Beng.pdf", award_number: "1891 of 2025", case_number: "8/4-436/22",
+       case_name: "Johnny Lau Kah Beng v Petroliam Nasional Berhad (PETRONAS)", award_date: "2025-12-15",
+       chairman: "Mohd Taufik bin Mohd @ Mohd Yusoff", venue: "Sarawak", numbering: bracket, reasoning: [[15, 129]]}
+    - {file: "Award_1900-2025_Wong Chiew Lee.pdf", award_number: "1900 of 2025", case_number: "17/4-1088/22",
+       case_name: "Wong Chiew Lee v Waikiki Management Corporation", award_date: "2025-12-16",
+       chairman: "Datuk Indra bin Haji Ayub", venue: "Sabah", numbering: bracket, reasoning: [[11, 22], [32, 88]]}
+    - {file: "Award_1910-2025_Nik Afiq Farhan Bin Nik Mohd Hilmi.pdf", award_number: "1910 of 2025", case_number: "19/4-1780/21",
+       case_name: "Nik Afiq Farhan bin Nik Hilmi v Malindo Airways Sdn. Bhd.", award_date: "2025-12-17",
+       chairman: "Hajah Zalina binti Haji Awang @ Mamat", venue: "Kuala Lumpur", numbering: bracket, skips: [90, 91], reasoning: [[47, 159]]}
+    - {file: "Award_1911-2025_Muralitharan al Maniam.pdf", award_number: "1911 of 2025", case_number: "19/4-1779/21",
+       case_name: "Muralitharan a/l Maniam v Malindo Airways Sdn. Bhd.", award_date: "2025-12-17",
+       chairman: "Hajah Zalina binti Haji Awang @ Mamat", venue: "Kuala Lumpur", numbering: bracket, reasoning: [[16, 91]]}
+    # The file named 1912 holds Award No. 1895 of 2025 (filename wrong at source).
+    - {file: "Award_1912-2025_Foong Wai Ming.pdf", award_number: "1895 of 2025", case_number: "21/4-878/23",
+       case_name: "Mageswaran a/l S Jayaraman v Possehl Electronics (Malaysia) Sdn. Bhd.", award_date: "2025-12-16",
+       chairman: "Syed Noh bin Said Nazir @ Syed Nadzir", venue: "Kuala Lumpur", numbering: bracket, reasoning: [[33, 98]]}
+    - {file: "Award_1923-2025_Fatin Adilah Binti Norhadzlan.pdf", award_number: "1923 of 2025", case_number: "21/4-478/25",
+       case_name: "Fatin Adilah binti Norhadzlan v Greentech Axis Berhad", award_date: "2025-12-18",
+       chairman: "Syed Noh bin Said Nazir @ Syed Nadzir", venue: "Kuala Lumpur", numbering: bracket, reasoning: [[16, 45]]}
+    - {file: "Award_1931-2025_Tamil Selvam al Subramaniam.pdf", award_number: "1931 of 2025", case_number: "9/4-1036/23",
+       case_name: "Tamil Selvam a/l Subramaniam v DHL Express (Malaysia) Sdn. Bhd.", award_date: "2025-12-22",
+       chairman: "Rusita binti Md Lazim", venue: "Alor Setar, Kedah", numbering: bracket, skips: [50], reasoning: [[8, 54]]}
+    - {file: "Award_1942-2025_Anusiah ap Ramasindarum.pdf", award_number: "1942 of 2025", case_number: "19/4-602/24",
+       case_name: "Anusiah a/p Ramasindarum v RLA Polymers (M) Sdn. Bhd.", award_date: "2025-12-23",
+       chairman: "Hajah Zalina binti Haji Awang @ Mamat", venue: "Kuala Lumpur", numbering: bracket, reasoning: [[31, 147]]}

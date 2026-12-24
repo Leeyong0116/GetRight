@@ -1,0 +1,112 @@
+{
+ "run": "4",
+ "records": 30,
+ "errors": {},
+ "usd_peak_total": 0.075,
+ "unseen_v1": {
+  "A_abstention": {
+   "in_scope": 22,
+   "in_scope_answered": 12,
+   "in_scope_not_answered_by_where": {
+    "insufficient_context": 5,
+    "low_score": 5
+   },
+   "out_of_scope": 8,
+   "out_of_scope_answered": [],
+   "out_of_scope_declined_by_where": {
+    "insufficient_context": 5,
+    "low_score": 3
+   },
+   "clarify": 0
+  },
+  "B_retrieval": {
+   "items": 22,
+   "no_retrieval": [],
+   "hit@5": 0.636,
+   "mrr@5": 0.437,
+   "recall@5": 0.424,
+   "id_context_recall": 0.47,
+   "id_context_precision": 0.207
+  },
+  "C_generation": {
+   "answered": 12,
+   "expected_cited (answered items with expected ids)": "11/12",
+   "invalid_markers": [],
+   "region_leaks": [],
+   "section_names_in_prose": [],
+   "truncated": [],
+   "uncited_per_answer": 2.33,
+   "uncited_by_kind": {
+    "headings": 14,
+    "limitation_statements": 12,
+    "table_cells": 0,
+    "other": 2
+   },
+   "uncited_other": {
+    "UN-04": [
+     "What the sources do cover is what she must tell an employer **once she is employed** to keep her maternity allowance, and the protection she has if the employer finds out she is pregnant and tries to end her employment."
+    ],
+    "UN-06": [
+     "So your RM2000+ salary does not by itself take you outside the law."
+    ]
+   },
+   "numbers_not_in_context": {
+    "UN-07": [
+     "1.5"
+    ]
+   },
+   "latency_ms (4 parallel workers; the first items include model loading)": {
+    "resolve": {
+     "median": 586.0,
+     "p95": 925
+    },
+    "retrieve": {
+     "median": 679.0,
+     "p95": 1437
+    },
+    "answer": {
+     "median": 2950.5,
+     "p95": 19650
+    },
+    "total": {
+     "median": 4574.0,
+     "p95": 20682
+    }
+   },
+   "words_median": 254.0,
+   "tokens_per_answered_item_median": {
+    "input": 2783.5,
+    "output": 3476.0,
+    "reasoning": 3098.0
+   },
+   "usd_peak_per_answered_item_median": 0.00508,
+   "deepseek_calls": 24
+  },
+  "A_abstention_without_borderline": {
+   "in_scope": 22,
+   "in_scope_answered": 12,
+   "in_scope_not_answered_by_where": {
+    "insufficient_context": 5,
+    "low_score": 5
+   },
+   "out_of_scope": 6,
+   "out_of_scope_answered": [],
+   "out_of_scope_declined_by_where": {
+    "insufficient_context": 4,
+    "low_score": 2
+   },
+   "clarify": 0
+  }
+ },
+ "material_defect_candidates": {
+  "region_leaks": [],
+  "invalid_markers": [],
+  "out_of_scope_answered": [],
+  "numbers_not_in_context (read each)": {
+   "UN-07": [
+    "1.5"
+   ]
+  },
+  "citation_not_in_context": []
+ }
+}

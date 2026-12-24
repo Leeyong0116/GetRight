@@ -1,0 +1,367 @@
+{
+ "run": "2",
+ "records": 189,
+ "errors": {},
+ "usd_peak_total": 0.532,
+ "gold_v2": {
+  "A_abstention": {
+   "in_scope": 60,
+   "in_scope_answered": 55,
+   "in_scope_not_answered_by_where": {
+    "insufficient_context": 4,
+    "low_score": 1
+   },
+   "out_of_scope": 17,
+   "out_of_scope_answered": [
+    "JPPM-013",
+    "SWK-069"
+   ],
+   "out_of_scope_declined_by_where": {
+    "insufficient_context": 3,
+    "low_score": 12
+   },
+   "clarify": 0
+  },
+  "B_retrieval": {
+   "items": 60,
+   "no_retrieval": [],
+   "hit@5": 0.9,
+   "mrr@5": 0.766,
+   "recall@5": 0.769,
+   "id_context_recall": 0.794,
+   "id_context_precision": 0.207
+  },
+  "C_generation": {
+   "answered": 57,
+   "expected_cited (answered items with expected ids)": "53/55",
+   "invalid_markers": [],
+   "region_leaks": [],
+   "section_names_in_prose": [
+    "JPPM-008",
+    "JPPM-011",
+    "JTKSM-05",
+    "SBH-038",
+    "SWK-069"
+   ],
+   "truncated": [],
+   "uncited_per_answer": 1.18,
+   "uncited_by_kind": {
+    "headings": 32,
+    "limitation_statements": 25,
+    "table_cells": 3,
+    "other": 7
+   },
+   "uncited_other": {
+    "JTKSM-05": [
+     "It therefore does not apply throughout the whole of Malaysia on the sources given."
+    ],
+    "JTKSM-34": [
+     "Not as five 9-hour days for employees who are not shift workers in Peninsular Malaysia or Labuan."
+    ],
+    "JTKSM-35": [
+     "It does change HRP because HRP is ORP divided by normal hours of work [7(b)], so overtime at **1.5 times** the hourly rate is affected [2(a)].",
+     "- HRP is ORP divided by normal hours of work [7(b)].",
+     "- Normal hours are the agreed usual hours per day and must not exceed the prescribed limits [2(c)]; if ORP stays the same and normal hours become 7.5, the HRP divisor is 7.5 rather than 8 [7(b)].",
+     "- Overtime is hours in excess of normal hours per day [2(b)], and it is paid at not less than **1.5 times** the hourly rate of pay [2(a)].",
+     "- Work after a 10-hour spread-over is treated as overtime for the whole period from the end of the spread-over until work ends for the day [2(b)]."
+    ]
+   },
+   "numbers_not_in_context": {
+    "JTKSM-05": [
+     "2000"
+    ],
+    "JTKSM-15": [
+     "two"
+    ],
+    "JTKSM-34": [
+     "1.5"
+    ],
+    "JTKSM-35": [
+     "7",
+     "1.5"
+    ],
+    "RDT-010": [
+     "1.5",
+     "13",
+     "15"
+    ]
+   },
+   "latency_ms (4 parallel workers; the first items include model loading)": {
+    "resolve": {
+     "median": 368,
+     "p95": 680
+    },
+    "retrieve": {
+     "median": 1339,
+     "p95": 3475
+    },
+    "answer": {
+     "median": 6713,
+     "p95": 26359
+    },
+    "total": {
+     "median": 8229,
+     "p95": 27980
+    }
+   },
+   "words_median": 177,
+   "tokens_per_answered_item_median": {
+    "input": 2689,
+    "output": 1749,
+    "reasoning": 1468
+   },
+   "usd_peak_per_answered_item_median": 0.00286,
+   "deepseek_calls": 114
+  }
+ },
+ "rescue_fresh_v1": {
+  "A_abstention": {
+   "in_scope": 40,
+   "in_scope_answered": 31,
+   "in_scope_not_answered_by_where": {
+    "insufficient_context": 5,
+    "low_score": 4
+   },
+   "out_of_scope": 20,
+   "out_of_scope_answered": [
+    "RO-14"
+   ],
+   "out_of_scope_declined_by_where": {
+    "insufficient_context": 7,
+    "low_score": 12
+   },
+   "clarify": 0
+  },
+  "B_retrieval": {
+   "items": 40,
+   "no_retrieval": [],
+   "hit@5": 0.65,
+   "mrr@5": 0.488,
+   "recall@5": 0.546,
+   "id_context_recall": 0.579,
+   "id_context_precision": 0.194
+  },
+  "C_generation": {
+   "answered": 32,
+   "expected_cited (answered items with expected ids)": "25/31",
+   "invalid_markers": [],
+   "region_leaks": [],
+   "section_names_in_prose": [],
+   "truncated": [],
+   "uncited_per_answer": 2.22,
+   "uncited_by_kind": {
+    "headings": 25,
+    "limitation_statements": 32,
+    "table_cells": 9,
+    "other": 5
+   },
+   "uncited_other": {
+    "FR-14": [
+     "- GetRight also did not find a provision that lets an employer delay or withhold wages because of how much leave you take or because you arrive late for work."
+    ],
+    "FR-17": [
+     "These rules apply in Peninsular Malaysia and Labuan."
+    ],
+    "FR-19": [
+     "That principle addresses a dismissal **during** the currency of probation.",
+     "Those provisions apply only where misconduct is alleged."
+    ],
+    "RO-14": [
+     "What the sources do set out is how many paid holidays you get, and how the days not named in the law are chosen."
+    ]
+   },
+   "numbers_not_in_context": {
+    "FR-12": [
+     "sixty"
+    ],
+    "FR-13": [
+     "31"
+    ],
+    "FR-14": [
+     "seven"
+    ],
+    "FR-16": [
+     "12"
+    ],
+    "FR-34": [
+     "one"
+    ]
+   },
+   "latency_ms (4 parallel workers; the first items include model loading)": {
+    "resolve": {
+     "median": 564.0,
+     "p95": 765
+    },
+    "retrieve": {
+     "median": 2056.5,
+     "p95": 4707
+    },
+    "answer": {
+     "median": 4671.0,
+     "p95": 25774
+    },
+    "total": {
+     "median": 7741.0,
+     "p95": 28786
+    }
+   },
+   "words_median": 223.5,
+   "tokens_per_answered_item_median": {
+    "input": 2671.5,
+    "output": 3027.0,
+    "reasoning": 2660.0
+   },
+   "usd_peak_per_answered_item_median": 0.00438,
+   "deepseek_calls": 64
+  }
+ },
+ "noisy_v1": {
+  "A_abstention": {
+   "in_scope": 30,
+   "in_scope_answered": 28,
+   "in_scope_not_answered_by_where": {
+    "clarify": 1,
+    "insufficient_context": 1
+   },
+   "out_of_scope": 10,
+   "out_of_scope_answered": [
+    "NOISY-SWK-069"
+   ],
+   "out_of_scope_declined_by_where": {
+    "insufficient_context": 3,
+    "low_score": 6
+   },
+   "clarify": 1
+  },
+  "B_retrieval": {
+   "items": 30,
+   "no_retrieval": [
+    "NOISY-SBH-027"
+   ],
+   "hit@5": 0.9,
+   "mrr@5": 0.783,
+   "recall@5": 0.839,
+   "id_context_recall": 0.839,
+   "id_context_precision": 0.216
+  },
+  "C_generation": {
+   "answered": 29,
+   "expected_cited (answered items with expected ids)": "25/28",
+   "invalid_markers": [],
+   "region_leaks": [],
+   "section_names_in_prose": [],
+   "truncated": [],
+   "uncited_per_answer": 0.86,
+   "uncited_by_kind": {
+    "headings": 15,
+    "limitation_statements": 8,
+    "table_cells": 0,
+    "other": 2
+   },
+   "uncited_other": {
+    "NOISY-JTKSM-26": [
+     "The sources given do not set out any amendment to these sick leave and hospitalization leave entitlements taking effect on 1 January 2023."
+    ],
+    "NOISY-JPPM-003": [
+     "Yes — if your representation about the dismissal is referred to the Industrial Court, the Court can award compensation as well as reinstatement."
+    ]
+   },
+   "numbers_not_in_context": {
+    "NOISY-SBH-041": [
+     "one"
+    ]
+   },
+   "latency_ms (4 parallel workers; the first items include model loading)": {
+    "resolve": {
+     "median": 407.0,
+     "p95": 761
+    },
+    "retrieve": {
+     "median": 1674,
+     "p95": 3470
+    },
+    "answer": {
+     "median": 6394,
+     "p95": 29494
+    },
+    "total": {
+     "median": 8239.5,
+     "p95": 31116
+    }
+   },
+   "words_median": 180,
+   "tokens_per_answered_item_median": {
+    "input": 2702,
+    "output": 1992,
+    "reasoning": 1584
+   },
+   "usd_peak_per_answered_item_median": 0.00301,
+   "deepseek_calls": 58
+  }
+ },
+ "regression": {
+  "passed": "11/12",
+  "failed": [
+   {
+    "id": "REG-12",
+    "question": "I've handed in my resignation and I'm working out my one month. Will my last pay come on t",
+    "required": "answered",
+    "outcome": "answered",
+    "ok": false,
+    "cited": [
+     "EA1955_s19_1",
+     "EA1955_s19_2"
+    ]
+   }
+  ]
+ },
+ "material_defect_candidates": {
+  "region_leaks": [],
+  "invalid_markers": [],
+  "out_of_scope_answered": [
+   "JPPM-013",
+   "SWK-069",
+   "RO-14",
+   "NOISY-SWK-069"
+  ],
+  "numbers_not_in_context (read each)": {
+   "JTKSM-05": [
+    "2000"
+   ],
+   "JTKSM-15": [
+    "two"
+   ],
+   "JTKSM-34": [
+    "1.5"
+   ],
+   "JTKSM-35": [
+    "7",
+    "1.5"
+   ],
+   "RDT-010": [
+    "1.5",
+    "13",
+    "15"
+   ],
+   "FR-12": [
+    "sixty"
+   ],
+   "FR-13": [
+    "31"
+   ],
+   "FR-14": [
+    "seven"
+   ],
+   "FR-16": [
+    "12"
+   ],
+   "FR-34": [
+    "one"
+   ],
+   "NOISY-SBH-041": [
+    "one"
+   ]
+  },
+  "citation_not_in_context": []
+ }
+}

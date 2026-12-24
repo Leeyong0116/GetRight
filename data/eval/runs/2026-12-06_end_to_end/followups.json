@@ -1,0 +1,140 @@
+{
+ "passed": "15/15",
+ "rows": [
+  {
+   "question": "what the range of salary he can cut",
+   "must": "deduct",
+   "never": "reduc",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "What is the range of wages my employer can deduct from my wages?",
+   "options": []
+  },
+  {
+   "question": "what the range of salary he can cut",
+   "must": "deduct",
+   "never": "reduc",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "What is the maximum amount my employer can deduct from my wages?",
+   "options": []
+  },
+  {
+   "question": "what the range of salary he can cut",
+   "must": "deduct",
+   "never": "reduc",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "What is the range of wages my employer can deduct from my wages?",
+   "options": []
+  },
+  {
+   "question": "what the range of salary he can cut",
+   "must": "deduct",
+   "never": "reduc",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "What is the range of wages my employer can deduct from my wages?",
+   "options": []
+  },
+  {
+   "question": "what the range of salary he can cut",
+   "must": "deduct",
+   "never": "reduc",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "What is the range of wages my employer can deduct from my wages?",
+   "options": []
+  },
+  {
+   "question": "how long he can stop it",
+   "must": "wages",
+   "never": "suspen",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "How long can my employer withhold wages I have already earned?",
+   "options": []
+  },
+  {
+   "question": "how long he can stop it",
+   "must": "wages",
+   "never": "suspen",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "How long can my employer withhold wages I have already earned?",
+   "options": []
+  },
+  {
+   "question": "how long he can stop it",
+   "must": "wages",
+   "never": "suspen",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "How long can my employer withhold wages I have already earned?",
+   "options": []
+  },
+  {
+   "question": "how long he can stop it",
+   "must": "wages",
+   "never": "suspen",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "How long can my employer withhold wages I have already earned?",
+   "options": []
+  },
+  {
+   "question": "how long he can stop it",
+   "must": "wages",
+   "never": "suspen",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "How long can my employer withhold wages I have already earned?",
+   "options": []
+  },
+  {
+   "question": "ok and what about lowering my pay rate from next month, can he cut it?",
+   "must": "reduc",
+   "never": "deduct",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "Can my employer reduce my wage rate from next month?",
+   "options": []
+  },
+  {
+   "question": "ok and what about lowering my pay rate from next month, can he cut it?",
+   "must": "reduc",
+   "never": "deduct",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "Can my employer reduce my wage rate from next month?",
+   "options": []
+  },
+  {
+   "question": "ok and what about lowering my pay rate from next month, can he cut it?",
+   "must": "reduc",
+   "never": "deduct",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "Can my employer reduce my wage rate from next month?",
+   "options": []
+  },
+  {
+   "question": "ok and what about lowering my pay rate from next month, can he cut it?",
+   "must": "reduc",
+   "never": "deduct",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "Can my employer reduce my wage rate from next month?",
+   "options": []
+  },
+  {
+   "question": "ok and what about lowering my pay rate from next month, can he cut it?",
+   "must": "reduc",
+   "never": "deduct",
+   "ok": true,
+   "decision": "rewrite",
+   "query": "Can my employer reduce my wage rate from next month?",
+   "options": []
+  }
+ ]
+}

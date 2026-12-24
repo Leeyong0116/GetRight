@@ -1,0 +1,127 @@
+{
+ "run": "3",
+ "records": 30,
+ "errors": {},
+ "usd_peak_total": 0.0767,
+ "unseen_v1": {
+  "A_abstention": {
+   "in_scope": 22,
+   "in_scope_answered": 12,
+   "in_scope_not_answered_by_where": {
+    "insufficient_context": 5,
+    "low_score": 5
+   },
+   "out_of_scope": 8,
+   "out_of_scope_answered": [
+    "UN-02"
+   ],
+   "out_of_scope_declined_by_where": {
+    "insufficient_context": 4,
+    "low_score": 3
+   },
+   "clarify": 0
+  },
+  "B_retrieval": {
+   "items": 22,
+   "no_retrieval": [],
+   "hit@5": 0.682,
+   "mrr@5": 0.467,
+   "recall@5": 0.424,
+   "id_context_recall": 0.47,
+   "id_context_precision": 0.207
+  },
+  "C_generation": {
+   "answered": 13,
+   "expected_cited (answered items with expected ids)": "12/12",
+   "invalid_markers": [],
+   "region_leaks": [],
+   "section_names_in_prose": [],
+   "truncated": [],
+   "uncited_per_answer": 2.31,
+   "uncited_by_kind": {
+    "headings": 16,
+    "limitation_statements": 11,
+    "table_cells": 0,
+    "other": 3
+   },
+   "uncited_other": {
+    "UN-04": [
+     "All of the above is the rule for Peninsular Malaysia and Labuan."
+    ],
+    "UN-12": [
+     "Whether a superior can act on a recurring pattern of monthly MCs is not addressed in the sources."
+    ],
+    "UN-15": [
+     "All the sources here apply in Peninsular Malaysia and Labuan."
+    ]
+   },
+   "numbers_not_in_context": {
+    "UN-07": [
+     "1.5"
+    ],
+    "UN-16": [
+     "seven"
+    ]
+   },
+   "latency_ms (4 parallel workers; the first items include model loading)": {
+    "resolve": {
+     "median": 724.0,
+     "p95": 1127
+    },
+    "retrieve": {
+     "median": 768.0,
+     "p95": 1687
+    },
+    "answer": {
+     "median": 2917.5,
+     "p95": 21588
+    },
+    "total": {
+     "median": 4702.0,
+     "p95": 23406
+    }
+   },
+   "words_median": 231,
+   "tokens_per_answered_item_median": {
+    "input": 2744,
+    "output": 3160,
+    "reasoning": 3041
+   },
+   "usd_peak_per_answered_item_median": 0.00497,
+   "deepseek_calls": 26
+  },
+  "A_abstention_without_borderline": {
+   "in_scope": 22,
+   "in_scope_answered": 12,
+   "in_scope_not_answered_by_where": {
+    "insufficient_context": 5,
+    "low_score": 5
+   },
+   "out_of_scope": 6,
+   "out_of_scope_answered": [
+    "UN-02"
+   ],
+   "out_of_scope_declined_by_where": {
+    "insufficient_context": 3,
+    "low_score": 2
+   },
+   "clarify": 0
+  }
+ },
+ "material_defect_candidates": {
+  "region_leaks": [],
+  "invalid_markers": [],
+  "out_of_scope_answered": [
+   "UN-02"
+  ],
+  "numbers_not_in_context (read each)": {
+   "UN-07": [
+    "1.5"
+   ],
+   "UN-16": [
+    "seven"
+   ]
+  },
+  "citation_not_in_context": []
+ }
+}

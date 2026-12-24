@@ -1,0 +1,47 @@
+# GetRight: Python dependencies
+#
+# Python 3.12 (3.13/3.14 not yet supported by the indexing stack).
+# Installed into the ml Docker image (docker/ml.Dockerfile), which also installs
+# torch from the CUDA index; all Python runs in that container. Every block is active.
+
+# --- Phase 1: ingestion (active) -------------------------------------------
+pymupdf==1.28.2         # page-preserving text + coordinates
+pdfplumber==0.11.10     # word-level coordinates for the schedule tables
+pyyaml==6.0.3           # config/config.yaml
+python-dotenv==1.2.3    # .env (API keys, never committed)
+
+# --- Testing (active) ------------------------------------------------------
+pytest==9.1.1
+
+# --- Phase 2: indexing (active) ---------------------------------------------
+# The ML packages run inside the Docker image (docker/ml.Dockerfile), because
+# Windows Smart App Control blocks some of their native DLLs on the dev
+# machine. torch comes from the CUDA 12.8 index and is installed by the
+# Dockerfile, not here: torch==2.11.0 (+cu128).
+FlagEmbedding==1.4.2    # bge-m3: dense vectors + learned sparse weights
+transformers==5.19.0    # pinned with FlagEmbedding
+bm25s==0.3.13           # BM25 over citation + title + content
+psycopg[binary]==3.3.6  # PostgreSQL client
+pgvector==0.5.0         # vector type for psycopg
+
+# --- Phase 2b: retrieval, M3 (active) ----------------------------------------
+lingua-language-detector==2.2.0   # language gate before retrieval
+pydantic==2.13.5        # typed retrieval result; reused by the FastAPI layer
+
+# --- Evaluation (active) -------------------------------------------------------
+ragas==0.4.3            # RAGAS; ID-based context precision/recall need no judge LLM
+langchain-community==0.3.31  # ragas 0.4.3 imports a module removed in 0.4.x
+
+# --- Phase 3: generation, M4 (active) ---------------------------------------
+# LangChain as a fixed LCEL chain (prompt | chat model), no agents. These are
+# the versions ragas 0.4.3 already pulls into the ml image; pinned here
+# because src/generation imports them directly.
+langchain-core==1.6.9
+langchain-openai==1.1.9   # ChatOpenAI against vLLM's OpenAI-compatible server
+openai==1.109.1
+httpx==0.28.1             # cookie header and login-page hook for the OOD proxy
+
+# --- Phase 4: API, M5 (active) ----------------------------------------------
+# pydantic is pinned above and reused for the typed request and response.
+fastapi==0.143.0          # HTTP layer with typed Pydantic schemas
+uvicorn==0.54.0           # ASGI server for fastapi (plain, no [standard] extras)

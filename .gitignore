@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.DS_Store
+*:Zone.Identifier
+
+# Built locally: the search index and smoke reports
+data/processed/*
+!data/processed/chunks.jsonl
+!data/processed/toc_inventory.jsonl
+!data/processed/ingestion_report.json
+!data/processed/award_chunks.jsonl
+!data/processed/award_report.json
