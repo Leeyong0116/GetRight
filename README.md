@@ -6,6 +6,12 @@ It is my Final Year Project: *AI-Powered Employment Rights Advisory Chatbot Usin
 
 > GetRight gives legal information, not legal advice.
 
+## Watch the demo
+
+[![Watch the GetRight demo video](demo/preview.jpg)](demo/GetRight_demo.mp4)
+
+A tour of the working app, 1 minute 25 seconds, with captions and an AI-generated voice-over. If it does not play on GitHub, [download the video](https://github.com/Leeyong0116/GetRight/raw/main/demo/GetRight_demo.mp4).
+
 ## Why I built it
 
 Employment law is long and hard to read. General chatbots answer quickly, but they can invent a law or cite the wrong one.
@@ -130,6 +136,7 @@ Open http://localhost:5173 and ask a question.
 | `data/raw/` | The original law PDFs |
 | `data/processed/` | The laws split into small pieces, ready to search |
 | `data/eval/` | Test questions, saved answers and scores |
+| `demo/` | The demo video |
 | `config/config.yaml` | All settings: laws, models and thresholds |
 | `tests/` | Backend tests |
 | `scripts/` | Helper scripts used by the tests and the evaluation |
