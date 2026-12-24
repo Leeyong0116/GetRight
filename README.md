@@ -8,9 +8,9 @@ It is my Final Year Project: *AI-Powered Employment Rights Advisory Chatbot Usin
 
 ## Watch the demo
 
-[![Watch the GetRight demo video](demo/preview.jpg)](demo/GetRight_demo.mp4)
+[![Watch the GetRight demo video](demo/preview.jpg)](https://youtu.be/JeseEBXoAmU)
 
-A tour of the working app, 1 minute 25 seconds, with captions and an AI-generated voice-over. If it does not play on GitHub, [download the video](https://github.com/Leeyong0116/GetRight/raw/main/demo/GetRight_demo.mp4).
+A tour of the working app, 1 minute 25 seconds, with captions and an AI-generated voice-over. [Watch it on YouTube](https://youtu.be/JeseEBXoAmU).
 
 ## Why I built it
 
